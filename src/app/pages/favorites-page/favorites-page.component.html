@@ -1,0 +1,45 @@
+<main class="favorites-page">
+  <header class="favorites-header">
+    <div>
+      <span class="section-eyebrow">YOUR PERSONAL COLLECTION</span>
+      <h1>MIS <span>FAVORITOS.</span></h1>
+      <p>
+        Tus entrenamientos preferidos, siempre a mano. Guarda los WOD que más te gustan y vuelve a
+        ellos cuando quieras.
+      </p>
+    </div>
+
+    <div class="favorites-counter">
+      <span class="counter-icon">★</span>
+      <span class="counter-label">ENTRENAMIENTOS GUARDADOS</span>
+      <strong>{{ favoriteWods.length }}</strong>
+    </div>
+  </header>
+
+  @if (isLoading) {
+    <div class="favorites-state" role="status">
+      <span class="state-icon">⏳</span>
+      <h2>Cargando favoritos...</h2>
+      <p>Estamos preparando tus entrenamientos guardados.</p>
+    </div>
+  } @else if (favoriteWods.length > 0) {
+    <section class="favorites-content">
+      <div class="favorites-section-header">
+        <h2>TUS ENTRENAMIENTOS</h2>
+        <span>{{ favoriteWods.length }} WOD</span>
+      </div>
+
+      <app-wod-list [wods]="favoriteWods" />
+    </section>
+  } @else {
+    <div class="favorites-state empty-state">
+      <span class="state-icon">☆</span>
+      <h2>AÚN NO TIENES FAVORITOS</h2>
+      <p>
+        Explora los entrenamientos y pulsa la estrella de aquellos que quieras guardar en tu
+        colección.
+      </p>
+      <a routerLink="/wods" class="explore-button"> Explorar entrenamientos <span>→</span> </a>
+    </div>
+  }
+</main>

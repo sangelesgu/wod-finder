@@ -1,9 +1,26 @@
 <section class="wod-list">
-  @for (wod of wods; track wod.id) {
-    <div (click)="selectWod(wod)">
-      <app-wod-card [wod]="wod" />
+  @if (wods.length > 0) {
+    <cdk-virtual-scroll-viewport
+      itemSize="180"
+      class="wod-viewport"
+      aria-label="Listado de entrenamientos"
+    >
+      <div *cdkVirtualFor="let wod of wods; trackBy: trackByWodId" class="wod-item">
+        <button
+          type="button"
+          class="wod-item-button"
+          (click)="selectWod(wod)"
+          [attr.aria-label]="'Consultar entrenamiento: ' + wod.name"
+        >
+          <app-wod-card [wod]="wod" />
+        </button>
+      </div>
+    </cdk-virtual-scroll-viewport>
+  } @else {
+    <div class="wod-empty">
+      <span class="wod-empty-icon">🏋️</span>
+      <h3>No hay entrenamientos</h3>
+      <p>No se han encontrado entrenamientos que coincidan con los filtros.</p>
     </div>
-  } @empty {
-    <p>No se han encontrado entrenamientos.</p>
   }
 </section>

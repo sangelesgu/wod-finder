@@ -1,0 +1,107 @@
+<main class="container wod-detail-page">
+  <a routerLink="/wods" class="back-link">
+    <span>←</span>
+    Volver a entrenamientos
+  </a>
+
+  @if (isLoading) {
+    <div class="detail-state" role="status">
+      <p>Cargando entrenamiento...</p>
+    </div>
+  } @else if (errorMessage) {
+    <div class="detail-state error-state" role="alert">
+      <h2>No se ha podido cargar el entrenamiento</h2>
+      <p>{{ errorMessage }}</p>
+    </div>
+  } @else if (wod) {
+    <article class="wod-detail">
+      <header class="wod-detail-header">
+        <span class="wod-card-label">WORKOUT OF THE DAY</span>
+
+        <div class="wod-detail-title">
+          <h1>{{ wod.name }}</h1>
+
+          @if (wod.featured) {
+            <span class="featured"> ★ DESTACADO </span>
+          }
+        </div>
+
+        <p class="wod-detail-description">
+          {{ wod.description }}
+        </p>
+
+        <div class="wod-detail-summary">
+          <div class="summary-item">
+            <span class="summary-label">CATEGORÍA</span>
+            <strong>{{ wod.category }}</strong>
+          </div>
+
+          <div class="summary-item">
+            <span class="summary-label">DURACIÓN</span>
+            <strong>{{ wod.durationMinutes }} min</strong>
+          </div>
+        </div>
+      </header>
+
+      <nav class="detail-tabs" aria-label="Secciones del entrenamiento">
+        <button
+          type="button"
+          role="tab"
+          [class.active]="activeTab === 'detalles'"
+          [attr.aria-selected]="activeTab === 'detalles'"
+          aria-controls="tab-detalles"
+          (click)="selectTab('detalles')"
+        >
+          Detalles
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          [class.active]="activeTab === 'fecha'"
+          [attr.aria-selected]="activeTab === 'fecha'"
+          aria-controls="tab-fecha"
+          (click)="selectTab('fecha')"
+        >
+          Fecha
+        </button>
+      </nav>
+
+      @if (activeTab === 'detalles') {
+        <section id="tab-detalles" class="detail-tab-content" role="tabpanel">
+          <span class="content-label">INFORMACIÓN</span>
+          <h2>Sobre este entrenamiento</h2>
+
+          <p>{{ wod.description }}</p>
+
+          <div class="detail-information">
+            <div class="information-item">
+              <span>Categoría</span>
+              <strong>{{ wod.category }}</strong>
+            </div>
+
+            <div class="information-item">
+              <span>Duración</span>
+              <strong>{{ wod.durationMinutes }} minutos</strong>
+            </div>
+
+            <div class="information-item">
+              <span>Fecha</span>
+              <strong>{{ wod.date | date: 'dd/MM/yyyy' }}</strong>
+            </div>
+          </div>
+        </section>
+      } @else {
+        <section id="tab-fecha" class="detail-tab-content" role="tabpanel">
+          <span class="content-label">PLANIFICACIÓN</span>
+          <h2>Fecha del entrenamiento</h2>
+
+          <div class="date-highlight">
+            <span class="date-icon">📅</span>
+            <strong>{{ wod.date | date: 'dd/MM/yyyy' }}</strong>
+          </div>
+        </section>
+      }
+    </article>
+  }
+</main>

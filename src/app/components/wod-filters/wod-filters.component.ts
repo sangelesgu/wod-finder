@@ -1,4 +1,4 @@
-import { Component, Output, EventEmitter } from '@angular/core';
+import { Component, Output, EventEmitter, Input } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
 import type { Wod } from '../../models/wod.model';
@@ -20,6 +20,9 @@ export interface WodFilter {
 export class WodFilters {
   @Output() filtersChanged = new EventEmitter<WodFilter>();
 
+  @Input() set initialFilters(filters: WodFilter) {
+    this.filtersForm.patchValue(filters, { emitEvent: false });
+  }
   searchHistory: string[] = this.loadSearchHistory();
 
   private readonly historyKey = 'wod-finder-search-history';

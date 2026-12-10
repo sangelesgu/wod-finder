@@ -1,15 +1,56 @@
 <article class="wod-card">
-  <h2>{{ wod.name }}</h2>
+  <div class="wod-card-header">
+    <div class="wod-card-title">
+      <span class="wod-card-label">WORKOUT OF THE DAY</span>
+      <h2>{{ wod.name }}</h2>
+    </div>
 
-  <p>{{ wod.description }}</p>
+    <div class="card-actions">
+      @if (wod.featured) {
+        <span class="featured">★ DESTACADO</span>
+      }
 
-  <div class="wod-details">
-    <app-wod-category [category]="wod.category" />
-    <span>Duración: {{ wod.durationMinutes }} minutos</span>
-    <span>Fecha: {{ wod.date }}</span>
+      <button
+        type="button"
+        class="favorite-button"
+        [class.is-favorite]="isFavorite()"
+        [attr.aria-label]="isFavorite() ? 'Quitar de favoritos' : 'Añadir a favoritos'"
+        [attr.aria-pressed]="isFavorite()"
+        (click)="toggleFavorite($event)"
+      >
+        {{ isFavorite() ? '★' : '☆' }}
+      </button>
+    </div>
   </div>
 
-  @if (wod.featured) {
-    <span class="featured">Destacado</span>
-  }
+  <p class="wod-description">
+    {{ wod.description }}
+  </p>
+
+  <div class="wod-details">
+    <div class="wod-detail-item">
+      <span class="detail-label">CATEGORÍA</span>
+      <app-wod-category [category]="wod.category" />
+    </div>
+
+    <div class="wod-detail-item">
+      <span class="detail-label">DURACIÓN</span>
+      <span class="detail-value">
+        <span class="detail-icon">◷</span>
+        {{ wod.durationMinutes }} min
+      </span>
+    </div>
+
+    <div class="wod-detail-item">
+      <span class="detail-label">FECHA</span>
+      <span class="detail-value">
+        {{ wod.date }}
+      </span>
+    </div>
+  </div>
+
+  <div class="wod-card-footer">
+    <span>VER ENTRENAMIENTO</span>
+    <span class="wod-card-arrow">→</span>
+  </div>
 </article>

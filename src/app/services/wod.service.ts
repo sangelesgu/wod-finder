@@ -44,6 +44,12 @@ export class WodService {
       .pipe(map((wods) => WodAdapter.toModelList(wods)));
   }
 
+  getWodById(id: number): Observable<Wod> {
+    return this.http
+      .get<WodApi>(`${API_URL}/wods/${id}`)
+      .pipe(map((apiWod) => WodAdapter.toModel(apiWod)));
+  }
+
   createWod(wod: Omit<WodApi, 'id'>): Observable<Wod> {
     return this.http
       .post<WodApi>(`${API_URL}/wods`, wod)

@@ -1,0 +1,210 @@
+/* =========================================
+   LOGIN PAGE - WOD FINDER
+========================================= */
+
+.login-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: calc(100vh - 180px);
+  padding: 2rem 1rem;
+}
+
+/* Tarjeta de acceso */
+
+.login-card {
+  width: 100%;
+  max-width: 460px;
+  padding: 2.5rem;
+
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--color-primary);
+  border-radius: var(--radius-lg);
+
+  background: linear-gradient(145deg, rgb(255 107 0 / 6%), transparent 45%), var(--color-surface);
+
+  box-shadow: var(--shadow-card);
+}
+
+/* Marca */
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+
+  margin-bottom: 2rem;
+
+  color: var(--color-text);
+  font-size: 1.4rem;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+}
+
+.login-brand-icon {
+  display: grid;
+  place-items: center;
+
+  width: 42px;
+  height: 42px;
+
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+
+  color: #fff;
+  font-size: 1.5rem;
+  font-style: italic;
+}
+
+.brand-highlight {
+  color: var(--color-primary);
+}
+
+/* Título */
+
+.login-heading {
+  margin-bottom: 2rem;
+  text-align: center;
+
+  h1 {
+    margin: 0.5rem 0;
+    font-size: 2rem;
+  }
+
+  p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+  }
+}
+
+.login-eyebrow {
+  color: var(--color-primary);
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+/* Formulario */
+
+.login-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  label {
+    color: var(--color-text);
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.75rem 1rem;
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+
+    background: #111214;
+    color: var(--color-text);
+
+    font: inherit;
+
+    transition: border-color var(--transition);
+
+    &:focus {
+      border-color: var(--color-primary);
+      outline: none;
+    }
+  }
+}
+
+/* Errores */
+
+.error-message {
+  margin: 0;
+  padding: 0.75rem 1rem;
+
+  border: 1px solid rgb(255 85 85 / 35%);
+  border-radius: var(--radius-sm);
+
+  background: rgb(255 85 85 / 8%);
+  color: var(--color-error);
+
+  font-size: 0.85rem;
+}
+
+/* Botón de acceso */
+
+.login-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+
+  width: 100%;
+  min-height: 48px;
+  margin-top: 0.5rem;
+
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+
+  span {
+    font-size: 1.2rem;
+    transition: transform var(--transition);
+  }
+
+  &:hover span {
+    transform: translateX(4px);
+  }
+}
+
+/* Pie */
+
+.login-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+
+  border-top: 1px solid var(--color-border);
+
+  span:first-child {
+    color: var(--color-text-muted);
+    font-size: 0.7rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+  }
+
+  span:last-child {
+    color: var(--color-primary);
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+  .login-card {
+    padding: 1.5rem;
+  }
+
+  .login-heading h1 {
+    font-size: 1.7rem;
+  }
+}

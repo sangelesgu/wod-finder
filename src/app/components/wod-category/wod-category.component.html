@@ -1,3 +1,9 @@
-<span class="category-badge">
+<span
+  class="category-badge"
+  [class.category-amrap]="category === 'AMRAP'"
+  [class.category-emom]="category === 'EMOM'"
+  [class.category-for-time]="category === 'For Time'"
+  [class.category-chipper]="category === 'Chipper'"
+>
   {{ category }}
 </span>

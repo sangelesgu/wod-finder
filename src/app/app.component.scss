@@ -1,17 +1,177 @@
+/* =========================================
+   APP COMPONENT - WOD FINDER
+========================================= */
+
+/* 1. Cabecera */
+
+.app-header {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  border-bottom: 1px solid var(--color-border);
+  background: #151619;
+}
+
+.header-container {
+  width: min(100% - 3rem, 1200px);
+  min-height: 82px;
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+/* 2. Marca */
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.brand-icon {
+  display: grid;
+  place-items: center;
+
+  width: 42px;
+  height: 42px;
+
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 900;
+  font-style: italic;
+}
+
+.brand-name {
+  font-size: 1.35rem;
+  font-weight: 900;
+  letter-spacing: -0.8px;
+}
+
+.brand-name span {
+  color: var(--color-primary);
+}
+
+/* 3. Navegación */
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.main-nav a {
+  position: relative;
+  padding: 0.65rem 0.85rem;
+
+  border-radius: var(--radius-sm);
+
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+
+  transition:
+    color var(--transition),
+    background var(--transition);
+}
+
+.main-nav a:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-text);
+}
+
+.main-nav a.active {
+  background: rgb(255 107 0 / 12%);
+  color: var(--color-primary);
+}
+
+/* 4. Acciones */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.logout-button {
+  min-height: 38px;
+  padding: 0.5rem 0.85rem;
+
+  border: 1px solid var(--color-border);
+  background: transparent;
+
+  color: var(--color-text);
+  font-size: 0.85rem;
+}
+
+.logout-button:hover {
+  border-color: var(--color-primary);
+  background: rgb(255 107 0 / 10%);
+  color: var(--color-primary);
+}
+
+/* 5. Migas de pan */
+
+.breadcrumb {
+  width: 100%;
+  border-bottom: 1px solid var(--color-border);
+  background: #131416;
+}
+
+.breadcrumb-container {
+  width: min(100% - 3rem, 1200px);
+  min-height: 42px;
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+
+  color: var(--color-text-muted);
+  font-size: 0.82rem;
+}
+
+.breadcrumb-separator {
+  color: var(--color-primary);
+}
+
+.breadcrumb strong {
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+/* 6. Contenedor principal */
+
 .container {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
 
-  max-width: 900px;
-  margin: 2rem auto;
-  padding: 1.5rem;
+  width: min(100% - 3rem, 1200px);
+  margin: 2.5rem auto;
+  padding: 0;
 }
 
+/* 7. Tarjetas y elementos auxiliares */
+
 .project-card {
-  border: 1px solid #dcdcdc;
-  border-radius: 8px;
-  padding: 1rem;
+  padding: 1.5rem;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
 }
 
 .project-card ul {
@@ -20,52 +180,100 @@
 
 aside {
   padding: 1rem;
-  border-left: 4px solid #666;
-  background-color: #f5f5f5;
+
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+
+  background: var(--color-surface);
 }
 
 .status {
-  font-weight: bold;
+  color: var(--color-secondary);
+  font-weight: 700;
 }
+
+/* 8. Listado de entrenamientos */
 
 .wod-section {
   margin-top: 2rem;
 }
 
 .empty-message {
-  padding: 1.5rem;
-  border: 1px dashed #ccc;
-  border-radius: 8px;
+  padding: 2rem;
+
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+
+  background: var(--color-surface);
+
+  color: var(--color-text-muted);
   text-align: center;
-  color: #666;
 }
 
-.wod-detail {
-  margin-top: 2rem;
-  padding: 1.5rem;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  background-color: #f9f9f9;
-
-  h2 {
-    margin-top: 0;
-  }
-}
-
-.container {
-  width: min(100% - 2rem, 900px);
-  margin: 2rem auto;
-}
+/* 9. Detalle del entrenamiento */
 
 .wod-detail {
   overflow-wrap: anywhere;
+
+  margin-top: 2rem;
+  padding: 1.5rem;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  background: var(--color-surface);
+
+  box-shadow: var(--shadow-card);
+}
+
+.wod-detail h2 {
+  margin-top: 0;
+}
+
+/* 10. Responsive */
+
+@media (max-width: 900px) {
+  .header-container {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 0;
+  }
+
+  .main-nav {
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .header-actions {
+    margin-left: auto;
+  }
 }
 
 @media (max-width: 600px) {
+  .header-container,
+  .breadcrumb-container {
+    width: calc(100% - 2rem);
+  }
+
+  .main-nav {
+    gap: 0.25rem;
+  }
+
+  .main-nav a {
+    padding: 0.55rem 0.65rem;
+    font-size: 0.82rem;
+  }
+
+  .brand-name {
+    font-size: 1.15rem;
+  }
+
   .container {
     width: calc(100% - 2rem);
-    margin: 1rem auto;
-    padding: 0;
+    margin: 1.5rem auto;
   }
 
   .wod-detail {

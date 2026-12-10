@@ -1,62 +1,40 @@
 <a class="skip-link" href="#main-content"> Saltar al contenido principal </a>
+
+<header class="app-header">
+  <div class="header-container">
+    <a routerLink="/home" class="brand" aria-label="Wod-Finder - Inicio">
+      <span class="brand-icon">W</span>
+      <span class="brand-name">WOD<span>FINDER</span></span>
+    </a>
+
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        Inicio
+      </a>
+
+      <a routerLink="/wods" routerLinkActive="active"> Entrenamientos </a>
+
+      <a routerLink="/favorites" routerLinkActive="active"> Favoritos </a>
+
+      <a routerLink="/about" routerLinkActive="active"> Acerca de </a>
+    </nav>
+
+    <div class="header-actions">
+      @if (isAuthenticated()) {
+        <button type="button" class="logout-button" (click)="logout()">Cerrar sesión</button>
+      }
+    </div>
+  </div>
+</header>
+
+<nav aria-label="Migas de pan" class="breadcrumb">
+  <div class="breadcrumb-container">
+    <span>Estás en</span>
+    <span class="breadcrumb-separator">/</span>
+    <strong>{{ currentPage() }}</strong>
+  </div>
+</nav>
+
 <main id="main-content" class="container">
-  <header>
-    <h1>{{ appName }}</h1>
-    <p>Explora entrenamientos, descubre nuevas rutinas y encuentra tu próximo desafío.</p>
-  </header>
-
-  <app-wod-filters (filtersChanged)="onFiltersChanged($event)" />
-
-  <section class="wod-section">
-    <h2>Listado de entrenamientos</h2>
-
-    <p aria-live="polite" role="status">
-      Mostrando {{ filteredWods.length }} de {{ wods.length }}
-      entrenamientos.
-    </p>
-
-    @if (isLoading) {
-      <p role="status" aria-live="polite">Cargando entrenamientos...</p>
-    } @else if (errorMessage) {
-      <div role="alert" class="error-message">
-        <p>{{ errorMessage }}</p>
-        <button type="button" (click)="retryLastQuery()">Reintentar</button>
-      </div>
-    } @else if (filteredWods.length > 0) {
-      <app-wod-list [wods]="filteredWods" (wodSelected)="onWodSelected($event)" />
-    } @else {
-      <p class="empty-message" role="status">
-        No se han encontrado entrenamientos que coincidan con los filtros.
-      </p>
-    }
-  </section>
-
-  <section class="wod-detail">
-    <h2>Detalle del entrenamiento</h2>
-
-    @if (selectedWod) {
-      <article>
-        <h3>{{ selectedWod.name }}</h3>
-
-        <p>{{ selectedWod.description }}</p>
-
-        <p>
-          <strong>Categoría:</strong>
-          {{ selectedWod.category }}
-        </p>
-
-        <p>
-          <strong>Duración:</strong>
-          {{ selectedWod.durationMinutes }} minutos
-        </p>
-
-        <p>
-          <strong>Fecha:</strong>
-          {{ selectedWod.date | date: 'dd/MM/yyyy' }}
-        </p>
-      </article>
-    } @else {
-      <p>Selecciona un entrenamiento para consultar sus detalles.</p>
-    }
-  </section>
+  <router-outlet />
 </main>
